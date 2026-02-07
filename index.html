@@ -1,0 +1,57 @@
+data:text/html;charset=utf-8,
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private AI Chat</title>
+<style>
+body{margin:0;background:#111827;color:white;font-family:system-ui}
+#app{display:flex;flex-direction:column;height:100vh}
+header{padding:14px;text-align:center;font-weight:bold;background:#1f2933}
+main{flex:1;padding:10px;overflow-y:auto}
+.msg{margin-bottom:10px;padding:10px;border-radius:12px;max-width:80%}
+.user{background:#2563eb;margin-left:auto}
+.ai{background:#374151}
+footer{display:flex;padding:10px;gap:10px}
+input{flex:1;border-radius:12px;border:none;padding:10px}
+button{border-radius:12px;border:none;padding:10px 16px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>Private AI Chat</header>
+<main id="chat"></main>
+<footer>
+<input id="input" placeholder="Type here...">
+<button onclick="send()">Send</button>
+</footer>
+</div>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+let memory=JSON.parse(localStorage.getItem("chat"))||[];
+
+function render(){
+ chat.innerHTML="";
+ memory.forEach(m=>{
+  const d=document.createElement("div");
+  d.className="msg "+m.role;
+  d.textContent=m.text;
+  chat.appendChild(d);
+ });
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function send(){
+ if(!input.value.trim())return;
+ memory.push({role:"user",text:input.value});
+ memory.push({role:"ai",text:"I remember everything you say."});
+ localStorage.setItem("chat",JSON.stringify(memory));
+ input.value="";
+ render();
+}
+render();
+</script>
+</body>
+</html>
